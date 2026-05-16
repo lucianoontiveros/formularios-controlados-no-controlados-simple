@@ -1,0 +1,15 @@
+.button-container {
+  display: flex;
+  justify-content: center;
+  margin: 10px 10px;
+}
+.image-container {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+.profile-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+}
