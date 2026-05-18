@@ -1,6 +1,6 @@
 # Prácticas de React: Formularios Controlados y No Controlados
 
-Este proyecto contiene ejemplos prácticos de diferentes enfoques para manejar formularios en React, ideal para nivel inicial.
+Este proyecto contiene ejemplos prácticos de diferentes enfoques para manejar formularios en React, ideal para nivel inicial. Incluye implementaciones con CSS puro y con Bootstrap 5, además de componentes interactivos de perfil de usuario.
 
 ## 🚀 Instalación y Ejecución
 
@@ -33,13 +33,15 @@ npm run dev
 
 ### 1. Formulario Controlado (`Formulario_controlado.tsx`)
 
-**Qué hace**: Muestra el enfoque controlado con manejo completo del estado.
+**Qué hace**: Muestra el enfoque controlado con manejo completo del estado usando CSS puro.
 
 **Conceptos clave**:
 - `useState`: Almacena el estado del formulario
 - `onChange`: Actualiza el estado en cada cambio
 - `value`: El valor viene del estado de React
-- Validación en tiempo real (botón deshabilitado)
+- Validación en tiempo real (botón deshabilitado hasta aceptar términos)
+
+**Campos**: Usuario, Password, Color (select), Aceptación de términos (checkbox)
 
 **Uso ideal**: Formularios con validación compleja, campos dependientes, feedback inmediato.
 
@@ -52,6 +54,8 @@ npm run dev
 - Acceso a valores solo al enviar el formulario
 - No hay re-renderizados por cambios en inputs
 
+**Campos**: Usuario, Password
+
 **Uso ideal**: Formularios simples, pocos campos, sin necesidad de validación en tiempo real.
 
 ### 3. Formulario No Controlado con FormData (`Formulario_no_controlado_formData.tsx`)
@@ -62,9 +66,63 @@ npm run dev
 - `FormData`: API nativa del navegador para manejar formularios
 - `ref` al formulario completo
 - Acceso a todos los campos con `formData.get()`
-- Manejo correcto de checkboxes
+- Manejo correcto de checkboxes con conversión a booleano
+
+**Campos**: Usuario, Password, Color (select), Aceptación de términos (checkbox)
 
 **Uso ideal**: Formularios con muchos campos, integración con APIs, cuando necesitas enviar datos directamente.
+
+### 4. Formulario Controlado con Bootstrap (`Formulario_boostrap.tsx`) ⭐ NUEVO
+
+**Qué hace**: Implementación avanzada de formulario controlado usando Bootstrap 5 con validación en tiempo real y feedback visual.
+
+**Conceptos clave**:
+- `useState` doble: uno para datos del formulario, otro para estado de validación
+- Validación con regex para password (mínimo 8 caracteres, alfanumérico)
+- Clases de Bootstrap: `is-valid`, `is-invalid`, `valid-feedback`, `invalid-feedback`
+- Switch statement para manejar diferentes tipos de campos
+- Botón deshabilitado hasta que todos los campos sean válidos
+
+**Validaciones**:
+- Usuario: mínimo 3 caracteres
+- Password: regex `/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/`
+- Color: campo requerido
+- Términos: debe estar marcado
+
+**Campos**: Usuario, Password, Color (select), Aceptación de términos (checkbox)
+
+**Uso ideal**: Formularios profesionales con validación robusta, feedback visual inmediato, integración con frameworks CSS.
+
+### 5. Componente Button (`Button.tsx`)
+
+**Qué hace**: Botón interactivo que muestra el estado emocional de un usuario.
+
+**Conceptos clave**:
+- `useState`: Alterna entre mostrar "Estado" y el estado del usuario
+- Búsqueda en array de estados por nombre de usuario
+- Renderizado condicional con operador ternario
+- Estilos inline personalizados
+
+**Props**:
+- `estados`: Array de objetos con icono, estado y nombre de usuario
+- `userName`: Nombre del usuario actual
+
+**Uso ideal**: Mostrar información contextual del usuario, estados interactivos, perfiles de usuario.
+
+### 6. Componente Principal (`App.tsx`)
+
+**Qué hace**: Componente principal que integra el perfil de usuario y todos los formularios de ejemplo.
+
+**Características**:
+- Perfil de usuario con imagen, nombre, edad y ciudad
+- Integración del componente Button con estados de usuario
+- Renderizado de los 4 formularios en contenedores separados
+- Datos de usuario hardcodeados para demostración
+
+**Estructura**:
+- Sección de perfil con imagen y datos personales
+- Botón de estado emocional
+- Contenedores para cada tipo de formulario
 
 ## 🔑 Conceptos Técnicos Importantes
 
@@ -135,9 +193,10 @@ const handleEvents = (e: SyntheticEvent<HTMLInputElement>) => {
 
 ## 🛠️ Tecnologías
 
-- React 19
-- TypeScript
-- Vite
+- React 19.2.5
+- TypeScript 6.0.2
+- Vite 8.0.10
+- Bootstrap 5.3.8
 - CSS puro
 
 ---
